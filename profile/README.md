@@ -1,15 +1,27 @@
 # Red Hat - Physical AI Ecosystem Engineering
 
-We build open source tools for robotics simulation, sensor streaming, and physical AI development on Kubernetes and OpenShift.
+We work with partners in robotics, drones, embodied AI, and industrial automation to bring their products to Red Hat OpenShift and the Red Hat AI platform. Our focus is enabling open source Physical AI technologies on Red Hat infrastructure - helping partners build, test, and scale their solutions on the platform their customers already run in production.
 
-## Projects
+## What we do
 
-### [rhork](https://github.com/RHPhysicalAI/rhork)
-Distributed robotics simulation platform. Runs isolated Gazebo Sim instances on OpenShift with live H.264 camera streaming to the browser via WebRTC. Supports GPU-accelerated rendering (NVIDIA, AMD, CPU), per-simulation stream namespacing, and a real-time telemetry viewer. Deploy with Helm - shared media infrastructure plus N independent simulation instances.
+We take foundational open source projects in the Physical AI space and make them run well on OpenShift. That means container builds, Helm charts, GPU enablement, distributed scaling, and integration with Red Hat AI services. We work upstream first and bring the results to our partners.
 
-### [gz-camera-stream](https://github.com/RHPhysicalAI/gz-camera-stream)
-Gazebo Sim world plugin that streams H.264 video from camera sensors to a media server via RTSP or WHIP. Captures frames in the render loop, encodes with libx264, and pushes to MediaMTX for WebRTC/HLS delivery. Demand-driven encoding - cameras are idle until a viewer connects.
+A key part of this is enabling **Software-in-the-Loop (SITL)** and **Hardware-in-the-Loop (HITL)** testing at scale on OpenShift. Teams can spin up fleets of simulated robots, drones, or vehicles, run their full autonomy stack against physics-accurate environments, and connect hardware controllers when they're ready - all managed as standard Kubernetes workloads.
 
-## Tech stack
+Projects we're currently enabling:
 
-Gazebo Sim 11 (Kilimanjaro) - OpenShift / Kubernetes - Helm - WebRTC (WHEP/WHIP) - MediaMTX - FFmpeg/libx264 - Mesa/ROCm/NVIDIA
+- **[Gazebo Sim](https://gazebosim.org/)** - robotics simulation with GPU-accelerated rendering and live camera streaming
+- **[ROS 2](https://ros.org/)** - the Robot Operating System, middleware for robotics applications
+- **[Zenoh](https://zenoh.io/)** - zero-overhead pub/sub for real-time robotics communication
+- **[PX4](https://px4.io/)** - open source flight control for drones and autonomous vehicles
+
+## Repos
+
+| Project | Description |
+|---------|-------------|
+| **[rhork](https://github.com/RHPhysicalAI/rhork)** | Distributed simulation platform - runs isolated Gazebo Sim instances on OpenShift with H.264 camera streaming via WebRTC, GPU support, and a real-time telemetry viewer |
+| **[gz-camera-stream](https://github.com/RHPhysicalAI/gz-camera-stream)** | Gazebo Sim plugin that streams H.264 video from camera sensors to a media server via RTSP/WHIP for WebRTC delivery |
+
+## How we work
+
+Everything here is open source. We build on upstream projects, contribute back where we can, and publish the integration work so partners and the community can use it directly. If you're building Physical AI products and want to run them on OpenShift, we'd like to hear from you.
